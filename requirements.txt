@@ -1,0 +1,23 @@
+# Exact environment used to produce the results in the paper.
+# Python 3.13.13
+#
+# Install with:
+#   pip install -r requirements.txt
+
+numpy==2.5.0
+scipy==1.18.0
+scikit-learn==1.9.0
+matplotlib==3.11.0
+qmcpy==2.3
+
+# Required only to execute the notebooks
+jupyter==1.1.1
+nbconvert==7.17.1
+nbformat==5.10.4
+ipykernel==7.3.0
+
+# Required by experiments_04_01_01 and experiments_04_01_02 only.
+# NOTE: not pinned, because pandas was absent from the environment in which the
+# currently stored outputs of those two notebooks were produced. It is used for
+# a single table print / CSV export and for one unused import.
+pandas
