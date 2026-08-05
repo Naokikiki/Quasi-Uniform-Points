@@ -58,13 +58,9 @@ The Korobov and explicit rank-1 lattices are the only designs that deterministic
 maximin Latin hypercube design (`maximin_lhd`) and the Matérn-5/2 Gram matrix
 (`matern52_gram`).
 
-**Test functions are defined inline in each notebook, not imported from
-`baselines.py`.** The module also carries reference implementations of the Genz
-and pairwise-trigonometric functions, but no notebook uses them, and
-`baselines.genz_continuous` uses different coefficients from the notebooks
-(`c` rescaled to sum to 2*d*, versus `c = linspace(1.5, 2.5, d)` in the
-experiments). Read the notebook cell, not `baselines.py`, for the function
-actually evaluated in each figure.
+**Test functions are defined inline in the notebook that evaluates them**, so
+that the function behind each figure is readable next to the figure it
+produces.
 
 ### Data
 

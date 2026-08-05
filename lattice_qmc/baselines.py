@@ -1,5 +1,5 @@
 """
-Baseline designs and test functions for the revision experiments.
+Baseline design and kernel helpers for the revision experiments.
 ===================================================================
 
 This module collects helpers that are shared across the revision
@@ -9,11 +9,11 @@ experiments (Section 4 of the paper):
                               added as a space-filling baseline in response
                               to the reviewer request for a comparison
                               against maximin distance-based designs.
-  * ``genz_continuous``    -- Genz "continuous" test function for general d.
-  * ``genz_gaussian``      -- Genz "Gaussian" test function for general d.
-  * ``pairwise_trig``      -- pairwise trigonometric test function.
   * ``matern52_gram``      -- Matern(nu=5/2) Gram matrix and its condition
                               number, used for the numerical-stability study.
+
+The test functions are defined inline in the notebook that evaluates them,
+so that each figure's function is readable next to the figure it produces.
 
 The maximin LHD is built by a best-of-many random search over Latin
 hypercube designs followed by a Morris--Mitchell style column-swap local
@@ -27,7 +27,7 @@ radius -- is measured with the ordinary (non-toroidal) Euclidean metric on
 from __future__ import annotations
 
 import numpy as np
-from typing import Callable, Optional
+from typing import Optional
 
 
 # ---------------------------------------------------------------------------
@@ -142,59 +142,6 @@ def maximin_lhd(
         else:
             pts[[m, k], c] = pts[[k, m], c]           # revert
     return pts
-
-
-# ---------------------------------------------------------------------------
-# Test functions
-# ---------------------------------------------------------------------------
-def genz_continuous(X: np.ndarray, c: Optional[np.ndarray] = None,
-                    u: float = 0.5) -> np.ndarray:
-    """
-    Genz "continuous" function: f(x) = exp(-sum_i c_i |x_i - u|).
-
-    If ``c`` is None, a dimension-dependent default
-    ``c_i = (i + 0.5)`` rescaled to a fixed total is used.
-    """
-    X = np.atleast_2d(X)
-    d = X.shape[1]
-    if c is None:
-        c = _default_genz_c(d, total=2.0 * d)
-    c = np.asarray(c, dtype=float)
-    return np.exp(-(np.abs(X - u) * c).sum(axis=1))
-
-
-def genz_gaussian(X: np.ndarray, c: Optional[np.ndarray] = None,
-                  u: float = 0.5) -> np.ndarray:
-    """
-    Genz "Gaussian" function: f(x) = exp(-sum_i c_i^2 (x_i - u)^2).
-
-    If ``c`` is None, a constant default chosen so that the function decays
-    on the scale of the domain is used.
-    """
-    X = np.atleast_2d(X)
-    d = X.shape[1]
-    if c is None:
-        c = np.full(d, 3.0)
-    c = np.asarray(c, dtype=float)
-    return np.exp(-((c ** 2) * (X - u) ** 2).sum(axis=1))
-
-
-def _default_genz_c(d: int, total: float) -> np.ndarray:
-    """Smoothly varying positive weights summing to ``total``."""
-    base = np.linspace(1.0, 2.0, d)
-    return base * (total / base.sum())
-
-
-def pairwise_trig(X: np.ndarray) -> np.ndarray:
-    """Pairwise trigonometric function f(x) = mean_{i<j} sin(pi (x_i + x_j))."""
-    X = np.atleast_2d(X)
-    n, d = X.shape
-    num_pairs = d * (d - 1) // 2
-    out = np.zeros(n)
-    for i in range(d):
-        for j in range(i + 1, d):
-            out += np.sin(np.pi * (X[:, i] + X[:, j]))
-    return out / num_pairs
 
 
 # ---------------------------------------------------------------------------
