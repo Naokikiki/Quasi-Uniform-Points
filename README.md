@@ -13,7 +13,7 @@ We investigate the construction of space-filling designs for computer experiment
 1. **Explicit Rank-1 Lattice** — generates rank-1 lattice point sets as an approximation of quasi-uniform Kronecker sequences, where the generating vector is determined explicitly.
 2. **Korobov Lattice** — employs the LLL basis reduction algorithm to identify the generating parameter that ensures quasi-uniformity.
 
-The numerical study compares the proposed designs against Halton/Sobol' sequences, random points, and a **maximin Latin hypercube design**. Beyond verifying the optimal separation-radius decay, it (i) shows the separation radius controls the **condition number** of the kernel matrix, (ii) confirms the LLL-based Korobov search returns a **near-optimal** generator, and (iii) evaluates approximation quality in Gaussian process regression across a range of test functions.
+The numerical study compares the proposed designs against Halton/Sobol' sequences, random points, and a **maximin Latin hypercube design**. Beyond verifying the optimal separation-radius decay, it (i) shows the separation radius controls the **condition number** of the kernel matrix, and (ii) evaluates approximation quality in Gaussian process regression across a range of test functions.
 
 ## Repository Structure
 
@@ -38,7 +38,6 @@ The numerical experiments are organized to match **Section 4** of the paper.
 | `experiments_04_01_02_upper_bound.ipynb` | §4.1.2 | **Bounds on mesh ratio.** Numerically examines how the upper bound *d√d / (λ₁(Λ) λ₁(Λ⊥))* behaves as a function of *N*. Confirms that both constructions maintain bounded mesh ratios across all tested dimensions (*d* = 2, 3, 5, 7). |
 | `experiments_04_01_03_separation_radius.ipynb` | §4.1.3 | **Separation radius.** Verifies that both lattice constructions attain the optimal decay rate Θ(*N*⁻¹ᐟᵈ) for the separation radius, while a maximin Latin hypercube design, Halton, Sobol', and random points deviate from this optimal rate. |
 | `experiments_04_01_04_condition_number.ipynb` | §4.1.4 | **Conditioning of the kernel matrix.** Plots the spectral condition number of the Matérn-5/2 Gram matrix vs *N* for all six designs (*d* = 2, 3, 5, 7), validating that a larger separation radius yields a better-conditioned kernel matrix. |
-| `experiments_04_01_05_lll_optimality.ipynb` | §4.1.5 | **Near-optimality of the LLL-based search.** Compares the LLL surrogate used by the Korobov search against the *exact* shortest primal/dual vectors (computed by congruence enumeration) for every candidate generator in low dimensions, confirming the selected *a\** is essentially optimal. |
 
 #### Section 4.2: Gaussian Process Regression
 
