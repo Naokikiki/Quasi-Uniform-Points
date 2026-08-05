@@ -24,7 +24,7 @@ The numerical study compares the proposed designs against Halton/Sobol' sequence
 | `korobov.py` | Korobov lattice construction with LLL-based parameter optimization |
 | `explicit_rank1.py` | Explicit rank-1 lattice construction via Kronecker sequence approximation |
 | `utils.py` | Utility functions (prime generation, separation radius computation, LLL reduction, etc.) |
-| `baselines.py` | Maximin Latin hypercube design, general-dimension Genz / pairwise-trigonometric test functions, and the Matérn-5/2 Gram matrix used for the conditioning study |
+| `baselines.py` | Maximin Latin hypercube design (`maximin_lhd`, used as a baseline design by every experiment) and the Matérn-5/2 Gram matrix (`matern52_gram`, used by the conditioning study) |
 
 ### Experiments
 
@@ -54,7 +54,17 @@ The Korobov and explicit rank-1 lattices are the only designs that deterministic
 
 ### Helper module
 
-The maximin LHD, the general-dimension Genz / pairwise-trigonometric test functions, and the Matérn-5/2 Gram matrix used by the experiments live in `lattice_qmc/baselines.py`.
+`lattice_qmc/baselines.py` provides the two helpers the experiments import: the
+maximin Latin hypercube design (`maximin_lhd`) and the Matérn-5/2 Gram matrix
+(`matern52_gram`).
+
+**Test functions are defined inline in each notebook, not imported from
+`baselines.py`.** The module also carries reference implementations of the Genz
+and pairwise-trigonometric functions, but no notebook uses them, and
+`baselines.genz_continuous` uses different coefficients from the notebooks
+(`c` rescaled to sum to 2*d*, versus `c = linspace(1.5, 2.5, d)` in the
+experiments). Read the notebook cell, not `baselines.py`, for the function
+actually evaluated in each figure.
 
 ### Data
 
@@ -92,27 +102,38 @@ release will shift every Halton/Sobol' curve.
 
 ## Runtime
 
-Wall-clock times measured on 4 cores, with each notebook pinned to 2 BLAS threads
-(`OMP_NUM_THREADS=2`, etc.). The Gaussian process experiments dominate: each
-configuration is fitted `N_TRIALS = 100` times, once per noise realization.
+Wall-clock times on a 4-core machine, with two notebooks executing concurrently
+and each pinned to 2 BLAS threads (`OMP_NUM_THREADS=2`, etc.). The Gaussian
+process experiments dominate: each configuration is fitted `N_TRIALS = 100`
+times, once per noise realization.
 
-| Notebook | Runtime |
-|----------|---------|
-| `experiments_04_01_01_parameter_sequences.ipynb` | ~5 min |
-| `experiments_04_01_02_upper_bound.ipynb` | < 1 min |
-| `experiments_04_01_03_separation_radius.ipynb` | 48 s |
-| `experiments_04_01_04_condition_number.ipynb` | 26 s |
-| `experiments_04_02_03_gpr_2d.ipynb` | **10 h 52 min** |
-| `experiments_04_02_03_gpr_3d.ipynb` | **7 h 30 min** |
-| `experiments_04_02_03_gpr_5d.ipynb` | **2 h 0 min** |
-| `experiments_04_02_03_gpr_7d.ipynb` | 23 min |
+| Notebook | Runtime | Measured |
+|----------|---------|----------|
+| `experiments_04_01_01_parameter_sequences.ipynb` | 10 min | reproduction run |
+| `experiments_04_01_02_upper_bound.ipynb` | 7 s | reproduction run |
+| `experiments_04_01_03_separation_radius.ipynb` | 1 min | reproduction run |
+| `experiments_04_01_04_condition_number.ipynb` | 1 min | reproduction run |
+| `experiments_04_02_03_gpr_2d.ipynb` | **10 h 52 min** | original run |
+| `experiments_04_02_03_gpr_3d.ipynb` | **7 h 30 min** | original run |
+| `experiments_04_02_03_gpr_5d.ipynb` | **2 h 0 min** | original run |
+| `experiments_04_02_03_gpr_7d.ipynb` | 23 min | original run |
+
+The four Section 4.1 notebooks were timed in a separate pass, from a clean clone
+and a fresh virtual environment built from `requirements.txt`, while a Section
+4.2 notebook was executing alongside them; treat them as indicative rather than
+exact. The Section 4.2 timings come from the original full run that produced the
+published figures.
 
 Running the two heaviest notebooks concurrently in separate lanes, the full set
 completes in roughly **11 hours** of wall-clock time.
 
 To verify the pipeline quickly instead of reproducing the published numbers,
-lower `N_TRIALS` in the configuration cell of each GPR notebook (for example
-`N_TRIALS = 5`); the runtime scales linearly in that parameter.
+lower `N_TRIALS` (defined in the cell that also defines `fit_gpr` and
+`NOISE_STD`, not in the configuration cell below it) — for example
+`N_TRIALS = 5`. The runtime scales linearly in that parameter. Because
+`N_TRIALS` is captured as a default argument when the experiment function is
+defined, restart the kernel and run the notebook top to bottom after changing
+it.
 
 ## Quick Start
 
