@@ -50,6 +50,8 @@ The numerical experiments are organized to match **Section 4** of the paper.
 
 All GPR experiments compare six types of point sets (Korobov lattice, explicit rank-1 lattice, Halton sequence, Sobol' sequence, maximin Latin hypercube design, and random sampling) using a Matérn kernel (ν = 2.5) with observation noise σ_noise = 0.05, averaged over 100 independent noise realizations.
 
+We use `alpha = 1e-6` as a small numerical nugget in the Gaussian process fit. Since the training observations include additive noise, we also checked the noise-aware choice `alpha = σ_noise²`; the qualitative ranking of designs was unchanged.
+
 The Korobov and explicit rank-1 lattices are the only designs that deterministically contain the origin (the *n*=0 point), whereas QMCPy randomizes (scrambles) the Halton/Sobol' sequences by default. To place all designs on an equal footing, the GPR experiments apply a fixed toroidal half-shift `(x + 0.5) mod 1` to the two lattice designs; this leaves their separation/covering radii (hence quasi-uniformity) unchanged.
 
 ### Helper module
